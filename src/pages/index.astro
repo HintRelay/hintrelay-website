@@ -1,0 +1,24 @@
+---
+import Site from "../layouts/Site.astro"
+import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+---
+<Site title="HintRelay" description="In-app feedback and private follow-up conversations for software teams.">
+  <main class="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-8 px-6 py-16">
+    <div class="flex items-center gap-3">
+      <span class="text-xl font-semibold tracking-tight">HintRelay</span>
+      <Badge variant="outline">In development</Badge>
+    </div>
+    <h1 class="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+      From feedback to shipped.
+    </h1>
+    <p class="max-w-lg text-lg leading-relaxed text-muted-foreground">
+      We’re building a way for software teams to ask follow-up questions inside their app,
+      track issues and let people know when a fix is ready.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a class={buttonVariants({ size: "lg" })} href="/docs/">Developer guide</a>
+      <a class={buttonVariants({ size: "lg", variant: "outline" })} href="mailto:hello@hintrelay.com">Contact us</a>
+    </div>
+  </main>
+</Site>
