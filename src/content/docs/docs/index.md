@@ -1,23 +1,65 @@
 ---
-title: Developer guide
-description: Preview the planned HintRelay integration model for web, iOS and Android.
+title: Collect your first report
+description: Connect a Web or React app to a HintRelay project and review issues with Codex.
 ---
 
-HintRelay is in development. Package releases and hosted feedback collection are not available yet.
+The development preview supports Web, React and read-only access from Codex. Use test data while evaluating it. The mobile SDKs are still in development.
 
-## Choose a client
+## Create a project
 
-| Application | Planned integration |
-| --- | --- |
-| Browser or React | JavaScript packages with TypeScript declarations |
-| iOS | Swift Package Manager with SwiftUI and UIKit |
-| Android | Android library for Compose and Views |
+1. Open your HintRelay dashboard and choose **Create account**.
+2. Enter your organization name and the name of the first app you want to test.
+3. Choose **Try widget**. Submit a title, a description and, optionally, the expected behavior. The issue number in the receipt should match the new inbox entry.
 
-## How a report reaches your team
+## Connect a website
 
-A project represents your application. Each environment has its own public project key.
-Use separate keys for test and production builds. Keep model credentials and privileged tokens on your server.
+Choose **Integrate → Web** and paste the two lines into your page. The dashboard fills in the service URL and project key for you.
 
-When a user reports a failed export, a follow-up question can clarify which dates they selected. Your team can link the conversation to an issue and send a private reply when the fix ships.
+```html
+<script type="module" src="https://YOUR_HOST/widget.js"></script>
+<hintrelay-feedback project-key="pk_YOUR_PROJECT"></hintrelay-feedback>
+```
 
-[Back to HintRelay](/)
+The element creates a **Feedback** button. Add `label="Report a problem"` to change its text. Listen for the `submitted` event to read `event.detail.number`.
+
+## Connect React
+
+Choose **Integrate → React**. Download the preview from your trusted service and install the archive in your React app. Keep the archive alongside `package.json` for repeat installs.
+
+```sh
+curl -fsSLo hintrelay-react.tgz https://YOUR_HOST/hintrelay-react.tgz
+npm install ./hintrelay-react.tgz
+```
+
+```tsx
+import { Feedback } from "@hintrelay/react"
+
+export function FeedbackButton() {
+  return (
+    <Feedback
+      endpoint="https://YOUR_HOST"
+      projectKey="pk_YOUR_PROJECT"
+      onSubmitted={({ number }) => console.log("Saved issue", number)}
+    />
+  )
+}
+```
+
+Use HTTPS or localhost. The public project key only identifies where submissions go. Keep read tokens and other credentials out of client code.
+
+## Check the inbox
+
+Submit a report from your app and refresh the matching project in HintRelay. Open the issue to compare what happened with what the reporter expected. Choose **Resolve** or **Reopen** to change its status.
+
+If a report is missing, check the project key and service origin. A site with a content security policy must allow connections to the service and, for the Web snippet, its script. An unchanged retry from the same open widget reuses its request ID.
+
+## Review with Codex
+
+1. Select **Integrate → Codex** in the project inbox.
+2. Run the displayed installation commands for the [HintRelay plugin](https://github.com/HintRelay/hintrelay-plugins) and MCP connection.
+3. Generate a read token. Copy it once and save it in a password manager. Use the hidden terminal prompt from the dashboard to start Codex.
+4. Ask Codex to “Review the latest open HintRelay issue.”
+
+Each token reads one project for up to 30 days. Replacing or revoking a token invalidates it for every client using it. Codex cannot change issue status.
+
+[Web and React source](https://github.com/HintRelay/hintrelay-sdk-js) · [Back to HintRelay](/)

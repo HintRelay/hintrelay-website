@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `/` for the landing page and `/docs/` for the developer guide. Run `pnpm check` for diagnostics and a static build. Preview `dist/` with `pnpm preview`.
+Open `/` for the landing page and `/docs/` for the developer guide. Set `PUBLIC_DASHBOARD_URL` to your HTTPS dashboard URL at build time to show a sign-in link. Without it, the site provides a contact link. Run `pnpm check` for diagnostics and a static build. Preview `dist/` with `pnpm preview`.
 
 ## Editing
 

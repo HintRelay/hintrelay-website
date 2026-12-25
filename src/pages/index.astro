@@ -2,23 +2,31 @@
 import Site from "../layouts/Site.astro"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+
+const dashboard = import.meta.env.PUBLIC_DASHBOARD_URL
+if (dashboard && new URL(dashboard).protocol !== "https:") {
+  throw new Error("PUBLIC_DASHBOARD_URL must be an HTTPS URL.")
+}
 ---
-<Site title="HintRelay" description="In-app feedback and private follow-up conversations for software teams.">
+<Site title="HintRelay" description="Collect feedback from your Web or React app and review issues with your team in HintRelay and Codex.">
   <main class="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-8 px-6 py-16">
     <div class="flex items-center gap-3">
       <span class="text-xl font-semibold tracking-tight">HintRelay</span>
-      <Badge variant="outline">In development</Badge>
+      <Badge variant="outline">Developer preview</Badge>
     </div>
     <h1 class="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-      From feedback to shipped.
+      Turn in-app feedback into issues.
     </h1>
     <p class="max-w-lg text-lg leading-relaxed text-muted-foreground">
-      We’re building a way for software teams to ask follow-up questions inside their app,
-      track issues and let people know when a fix is ready.
+      Add a feedback button to your website or React app. See what happened, what people expected and which issues still need attention.
     </p>
     <div class="flex flex-wrap gap-3">
       <a class={buttonVariants({ size: "lg" })} href="/docs/">Developer guide</a>
-      <a class={buttonVariants({ size: "lg", variant: "outline" })} href="mailto:hello@hintrelay.com">Contact us</a>
+      {dashboard ? (
+        <a class={buttonVariants({ size: "lg", variant: "outline" })} href={dashboard}>Sign in</a>
+      ) : (
+        <a class={buttonVariants({ size: "lg", variant: "outline" })} href="mailto:hello@hintrelay.com">Contact us</a>
+      )}
     </div>
   </main>
 </Site>
