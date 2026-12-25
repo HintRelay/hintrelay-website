@@ -7,9 +7,11 @@ The development preview supports Web, React and read-only access from Codex. Use
 
 ## Create a project
 
-1. Open your HintRelay dashboard and choose **Create account**.
-2. Enter your organization name and the name of the first app you want to test.
+1. Choose **Create account** in the dashboard. Registration opens your empty **Personal** workspace. You can sign out and return at any time.
+2. Choose **Create project** and enter your app’s name. Each project has its own inbox and public submission key.
 3. Choose **Try widget**. Submit a title, a description and, optionally, the expected behavior. The issue number in the receipt should match the new inbox entry.
+
+To keep team projects separate, open the workspace menu and choose **Create organization**. Enter a name, then create projects there whenever you’re ready. Existing personal projects stay in **Personal**. The preview supports one owner per organization.
 
 ## Connect a website
 
